@@ -9,6 +9,7 @@ import {
 import Login from "./pages/auth/Login";
 import AdminDashboard from "./pages/admin/AdminDashboard.jsx";
 import RoleDashboard from "./pages/shared/RoleDashboard";
+import StudentManagement from "./pages/admin/StudentManagement.jsx";
 
 function ProtectedRoute({ children, allowedRole }) {
   const user = JSON.parse(
@@ -42,6 +43,15 @@ function App() {
             </ProtectedRoute>
           }
         />
+        <Route
+  path="/admin/students"
+  element={
+    <ProtectedRoute allowedRole="admin">
+      <StudentManagement />
+    </ProtectedRoute>
+  }
+/>
+
 
         <Route
           path="/faculty"
