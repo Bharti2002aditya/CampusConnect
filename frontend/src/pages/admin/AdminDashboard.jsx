@@ -1,4 +1,4 @@
-
+import { useNavigate } from "react-router-dom";
 import { useState } from "react";
 
 import {
@@ -188,6 +188,7 @@ const schedule = [
 ];
 
 function Sidebar({ activePage, setActivePage, open, setOpen }) {
+      const navigate = useNavigate();
   return (
     <>
       {open && (
@@ -244,6 +245,12 @@ function Sidebar({ activePage, setActivePage, open, setOpen }) {
                       onClick={() => {
                         setActivePage(item.name);
                         setOpen(false);
+
+                        if (item.name === "Students") {
+                          navigate("/admin/students");
+                        } else if (item.name === "Dashboard") {
+                          navigate("/admin");
+                        }
                       }}
                       className={`flex w-full items-center gap-3 rounded-lg px-3 py-3 text-left text-sm transition ${
                         active
@@ -778,3 +785,4 @@ function Dashboard() {
 export default function App() {
   return <Dashboard />;
 }
+
